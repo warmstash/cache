@@ -13,10 +13,13 @@ inputs:
     description: 'An explicit key for restoring and saving the cache. Optional when using cache, detect, or default auto-detection.'
     required: false
   cache:
-    description: 'List of framework cache presets to enable (multiline or comma-separated, e.g., rust, go, pnpm)'
+    description: 'List of framework cache presets to enable (multiline or comma-separated, e.g., rust, go, pnpm, uv, terraform)'
     required: false
   detect:
     description: "Set to 'true' to auto-detect all matching frameworks in the workspace, 'false' to disable, or a list of modes to enable only if detected. Defaults to 'true' when path, key, cache, and layers are omitted."
+    required: false
+  working-directory:
+    description: 'Optional relative subdirectory within the workspace to scope framework detection, lockfile hashing, and relative cache paths (e.g., ui, infra)'
     required: false
   export-envs:
     description: 'Export framework cache directory environment variables (GOCACHE, PNPM_STORE_DIR, UV_CACHE_DIR, etc.) for subsequent workflow steps'
@@ -81,7 +84,7 @@ inputs:
     required: false
     default: 'true'
   layers:
-    description: 'Optional JSON array of independent cache layer configurations ({ name?, key?, restoreKeys?, paths?, cache?, detect?, readonly?, slot?, saveOnExactHit?, failOnCacheMiss?, exportEnvs? }) mounted concurrently via one shared daemon'
+    description: 'Optional JSON array of independent cache layer configurations ({ name?, key?, restoreKeys?, paths?, cache?, detect?, workingDirectory?, readonly?, slot?, saveOnExactHit?, failOnCacheMiss?, exportEnvs? }) mounted concurrently via one shared daemon'
     required: false
   warmstashd-path:
     description: 'Path to pre-installed warmstashd binary if not in standard locations'

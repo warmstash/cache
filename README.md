@@ -1,6 +1,6 @@
 # warmstash/cache
 
-Fast copy-on-write remote caching for GitHub Actions (`node20`). Keep `runs-on: ubuntu-latest`, skip slow tarball unpacks, and avoid GitHub's 10 GB per-repo cache eviction ceiling.
+Fast copy-on-write remote caching for GitHub Actions (`node24`). Keep `runs-on: ubuntu-latest`, skip slow tarball unpacks, and avoid GitHub's 10 GB per-repo cache eviction ceiling.
 
 ## Quickstart (2 lines, zero secrets)
 
@@ -25,12 +25,12 @@ npx @warmstash/init --benchmark-pr
 
 ## Auto-Detected Ecosystems
 
-Zero-config mode detects lockfiles and toolchain markers automatically (or accepts explicit `cache:`, `detect:`, `path:`, and `key:` inputs):
+Zero-config mode detects lockfiles and toolchain markers automatically (including monorepo subdirectories up to depth 2; or pass `working-directory`, `cache:`, `detect:`, `path:`, or `key:`):
 
-- **JavaScript / TypeScript:** `pnpm`, `npm`, `yarn`, `bun`
-- **Systems:** `rust` (`Cargo.lock`, `target/`, `~/.cargo`), `go`, `cmake`/`ccache`
-- **Python:** `uv`, `poetry`, `pip`
-- **JVM & Polyglot:** `gradle`, `maven`, `ruby`/Bundler, and explicit custom paths
+- **JavaScript / TypeScript:** `pnpm`, `npm`, `yarn`, `bun`, `nextjs`, `turborepo`, `nx`, `playwright`, `cypress`
+- **Systems & Build:** `rust` (`Cargo.lock`, `target/`, `~/.cargo`), `go`, `cmake`/`ccache`, `bazel`, `dotnet`
+- **Python:** `uv`, `poetry`, `pip`, `ruff`, `pre-commit`
+- **Infra & Polyglot:** `terraform`, `opentofu` (opt-in), `gradle`, `maven`, `ruby`/Bundler, `deno`, `composer`, `mise`, and explicit custom paths
 
 ## Job Step Summary
 
@@ -59,8 +59,9 @@ On every run, `warmstash/cache@v1` appends a compact Zürich Timetable card to `
 
 | Input | Default | Description |
 | :--- | :--- | :--- |
-| `cache` | `""` | Explicit framework presets (e.g., `rust, pnpm`, `go`) |
-| `detect` | `true` | Auto-detect frameworks when `path`, `key`, `cache`, and `layers` are omitted |
+| `cache` | `""` | Explicit framework presets (e.g., `rust, pnpm`, `go`, `uv`, `terraform`) |
+| `detect` | `true` | Auto-detect frameworks (including monorepo subdirs) when `path`, `key`, `cache`, and `layers` are omitted |
+| `working-directory` | `""` | Relative subdirectory to scope detection, lockfile hashing, and relative cache paths (e.g., `ui`, `infra`) |
 | `path` / `key` | auto | Explicit cache directories and primary key |
 | `restore-keys` | `""` | Ordered prefix fallback keys |
 | `slot` | `""` | Rolling branch slot identifier for continuous cache lines |
