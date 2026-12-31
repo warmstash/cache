@@ -93,6 +93,10 @@ inputs:
     description: 'Version tag of warmstashd daemon to use or download (default: latest)'
     required: false
     default: 'latest'
+  warmstashd-channel:
+    description: 'Release channel for warmstashd when warmstashd-version is latest (stable, canary, lts)'
+    required: false
+    default: 'stable'
   write-summary:
     description: 'Append a compact WarmStash cache timetable card to $GITHUB_STEP_SUMMARY (default: true)'
     required: false
